@@ -18,14 +18,14 @@ The Cyrillic word list (1,157,405 forms) was processed by `transliterate_kk_lati
 
 1. Each Cyrillic character was mapped to its 2021.4 Latin Kazakh equivalent:
    - а→a, ә→ä, б→b, в→v, г→g, ғ→ğ, д→d, е→e, ж→j, з→z
-   - и→i, й→y, к→k, қ→q, л→l, м→m, н→n, ң→ñ, о→o, ө→ö
+   - и→i (İ i), й→y, к→k, қ→q, л→l, м→m, н→n, ң→ñ, о→o, ө→ö
    - п→p, р→r, с→s, т→t, у→u, ұ→ū, ү→ü, ф→f, х→h, һ→h
-   - ш→ş, ы→y, і→i, ъ→(dropped), ь→(dropped)
+   - ш→ş, ы→ı (I ı, dotless), і→i (İ i), ъ→(dropped), ь→(dropped)
    - я→ya, ю→yu, ё→yo, ц→ts, ч→ch (filtered out; c not in 2021.4 alphabet), э→e
 2. Deduplicated (some Cyrillic-distinct words become identical in Latin, e.g. и/і both → i)
 3. Filtered to only words consisting of valid 2021.4 Latin Kazakh characters (excludes words with ч, щ, etc.)
 
-**Final result: 1,154,546 unique Latin-script Kazakh word forms** stored in `words_kk-KZ-latn.txt`.
+**Final result: 1,154,560 unique Latin-script Kazakh word forms** stored in `words_kk-KZ-latn.txt`.
 
 ## 2021 Kazakh Latin Alphabet
 
@@ -42,7 +42,8 @@ The word list uses the 2021.4 Kazakh Latin alphabet (31 letters):
 | G g   | Г г      | /ɡ/ |
 | Ğ ğ   | Ғ ғ      | /ɣ/ |
 | H h   | Х х, Һ һ | /h/ |
-| I i   | И и, І і | /i/ |
+| İ i   | И и, І і | /i/ |
+| I ı   | Ы ы      | /ɯ/ |
 | J j   | Ж ж      | /ʒ/ |
 | K k   | К к      | /k/ |
 | L l   | Л л      | /l/ |
@@ -61,12 +62,12 @@ The word list uses the 2021.4 Kazakh Latin alphabet (31 letters):
 | Ū ū   | Ұ ұ      | /ʌ/ |
 | Ü ü   | Ү ү      | /y/ |
 | V v   | В в      | /v/ |
-| Y y   | Й й, Ы ы | /j/, /ɯ/ |
+| Y y   | Й й      | /j/ |
 | Z z   | З з      | /z/ |
 
 Note: standalone C was removed in the 2021.4 revision; ч (loanword /tʃ/) → digraph 'ch' is excluded from the game word list.
 
-**Alphabetical order used in the game:** `aäbdefğghijklmnñoöpqrsştūuüvyz`
+**Alphabetical order used in the game:** `aäbdefğghiıjklmnñoöpqrsştūuüvyz`
 
 ## No Character Mappings
 

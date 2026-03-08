@@ -30,14 +30,14 @@ CYRILLIC_TO_LATIN = {
     'а': 'a',
     'ә': 'ä',
     'е': 'e',
-    'и': 'i',
+    'и': 'i',    # İ i — dotted capital / regular lowercase (U+0069) — /i/
     'о': 'o',
     'ө': 'ö',
     'у': 'u',
     'ұ': 'ū',
     'ү': 'ü',
-    'ы': 'y',
-    'і': 'i',
+    'ы': 'ı',   # I ı — dotless i (U+0131) — /ɯ/ (back unrounded, distinct from и→i)
+    'і': 'i',   # same as и — İ i (U+0069)
     # Native Kazakh consonants
     'б': 'b',
     'г': 'g',
@@ -79,10 +79,11 @@ CYRILLIC_TO_LATIN = {
 # = the 31-letter 2021.4 alphabet; 'c' is not a standalone letter, so words
 # containing ч (→ 'ch') are automatically excluded by this filter.
 # All distinct single characters that can appear in valid words:
-VALID_LATIN_CHARS = set('abdefghijklmnopqrstuvwxyzäğñöşūü')
+VALID_LATIN_CHARS = set('abdefghijklmnopqrstuvwxyzäğıñöşūü')  # ı = dotless i (U+0131) for ы
 
 # Latin vowels (needed for validity check)
-LATIN_VOWELS = set('aeiouyäöüū')
+# ı (dotless, U+0131) is a vowel representing Kazakh /ɯ/
+LATIN_VOWELS = set('aeiouyäöüūı')
 
 
 def transliterate(word: str) -> str:
