@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """
-Kazakh Cyrillic → Latin transliterator (2021 official standard).
+Kazakh Cyrillic → Latin transliterator (2021.4 standard).
 
 Converts words_kk-KZ.txt (Cyrillic) to words_kk-KZ-latn.txt (Latin)
-using the official 2021 Kazakh Latin alphabet.
+using the 2021.4 revision of the Kazakh Latin alphabet.
 
-The 2021 Kazakh Latin alphabet (32 letters):
-A Ä B D E F G Ğ H I J K L M N Ŋ O Ö P Q R S Ş T U Ū Ü V W X Y Z
-(+ C for loanwords with /tʃ/ sound)
+The 2021.4 Kazakh Latin alphabet (31 letters):
+A Ä B D E F G Ğ H I J K L M N Ñ O Ö P Q R S Ş T U Ū Ü V W X Y Z
 
-Reference: Official decree of the Government of the Republic of Kazakhstan, 2021.
+Key change from earlier 2021 draft: Ŋ ŋ (NG) replaced by Ñ ñ; standalone C
+removed from the native alphabet (ч in loanwords → 'ch' digraph, filtered out).
+
+Reference: 2021.4 revision by the A. Baitursynov Institute of Linguistics, Kazakhstan.
 Source of Cyrillic words: https://github.com/kergalym/myspell-kk (MPL 1.1)
 License of this output: MPL 1.1 (inherited from source)
 Script license: MIT
@@ -49,7 +51,7 @@ CYRILLIC_TO_LATIN = {
     'л': 'l',
     'м': 'm',
     'н': 'n',
-    'ң': 'ŋ',
+    'ң': 'ñ',
     'п': 'p',
     'р': 'r',
     'с': 's',
@@ -65,7 +67,7 @@ CYRILLIC_TO_LATIN = {
     'ю': 'yu',   # yu = y + u (two tiles)
     'я': 'ya',   # ya = y + a (two tiles)
     'ц': 'ts',   # ts = t + s (two tiles)
-    'ч': 'c',    # c reinstated in 2021 for loanwords (tʃ sound)
+    'ч': 'ch',   # tʃ sound → digraph; 'c' not in native 2021.4 alphabet, so these words are filtered out
     # Structural markers — dropped (no phonetic content in Latin)
     'ъ': '',
     'ь': '',
@@ -73,10 +75,11 @@ CYRILLIC_TO_LATIN = {
     'щ': 'şş',  # şş — excluded by validity filter (very rare, Russian)
 }
 
-# Valid characters for a Latin Kazakh word game
-# = the 2021 alphabet + c (for loanwords) + multi-char expansions
-# All distinct single characters that can appear after transliteration:
-VALID_LATIN_CHARS = set('abcdefghijklmnopqrstuvwxyzäğŋöşūü')
+# Valid characters for a Latin Kazakh word game (2021.4 alphabet)
+# = the 31-letter 2021.4 alphabet; 'c' is not a standalone letter, so words
+# containing ч (→ 'ch') are automatically excluded by this filter.
+# All distinct single characters that can appear in valid words:
+VALID_LATIN_CHARS = set('abdefghijklmnopqrstuvwxyzäğñöşūü')
 
 # Latin vowels (needed for validity check)
 LATIN_VOWELS = set('aeiouyäöüū')
