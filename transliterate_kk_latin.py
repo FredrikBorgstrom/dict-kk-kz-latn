@@ -115,7 +115,8 @@ def is_valid_latin_word(word: str) -> bool:
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     input_path  = os.path.join(script_dir, 'words_kk-KZ.txt')
-    output_path = os.path.join(script_dir, 'words_kk-KZ-latn.txt')
+    os.makedirs(os.path.join(script_dir, 'output'), exist_ok=True)
+    output_path = os.path.join(script_dir, 'output', 'kazakh_kk_kz_latin.txt')
 
     print("Reading Cyrillic word list...", flush=True)
     with open(input_path, encoding='utf-8') as f:
