@@ -18,6 +18,7 @@ Script license: MIT
 """
 
 import os
+import urllib.request
 
 # ── Cyrillic → Latin mapping (2021 official Kazakh Latin standard) ──────────
 # Each Cyrillic letter maps to its Latin equivalent (lowercase).
@@ -121,6 +122,12 @@ def main():
     input_path  = os.path.join(script_dir, 'words_kk-KZ.txt')
     os.makedirs(os.path.join(script_dir, 'output'), exist_ok=True)
     output_path = os.path.join(script_dir, 'output', 'kazakh_kk_kz_latin.txt')
+
+    if not os.path.exists(input_path):
+        remote_url = 'https://raw.githubusercontent.com/FredrikBorgstrom/dict-kk-kz/main/output/kazakh_kk_kz_cyrillic.txt'
+        print(f"Local input file not found. Downloading from {remote_url} ...", flush=True)
+        urllib.request.urlretrieve(remote_url, input_path)
+        print(f"  Saved to {input_path}", flush=True)
 
     print("Reading Cyrillic word list...", flush=True)
     with open(input_path, encoding='utf-8') as f:
